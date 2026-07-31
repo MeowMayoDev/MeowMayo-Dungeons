@@ -53,11 +53,11 @@ public class Terminals {
     private static Integer[] rubixClicks = null;
 
     private static final List<Item> RUBIX_ORDER = Arrays.asList(
-            Items.GREEN_STAINED_GLASS_PANE,
-            Items.BLUE_STAINED_GLASS_PANE,
-            Items.RED_STAINED_GLASS_PANE,
-            Items.ORANGE_STAINED_GLASS_PANE,
-            Items.YELLOW_STAINED_GLASS_PANE
+            Items.STAINED_GLASS_PANE.green(),
+            Items.STAINED_GLASS_PANE.blue(),
+            Items.STAINED_GLASS_PANE.red(),
+            Items.STAINED_GLASS_PANE.orange(),
+            Items.STAINED_GLASS_PANE.yellow()
     );
 
     public enum TerminalType {
@@ -208,8 +208,8 @@ public class Terminals {
     private static void renderPath(GuiGraphicsExtractor graphics, AbstractContainerMenu menu) {
         if (pathQueue.isEmpty()) return;
 
-        if (mc.screen == null) return;
-        AbstractContainerScreenAccessor accessor = (AbstractContainerScreenAccessor) mc.screen;
+        if (mc.gui.screen() == null) return;
+        AbstractContainerScreenAccessor accessor = (AbstractContainerScreenAccessor) mc.gui.screen();
         int left = accessor.getLeftPos();
         int top = accessor.getTopPos();
 
@@ -267,8 +267,8 @@ public class Terminals {
     private static void renderRubix(GuiGraphicsExtractor graphics, AbstractContainerMenu menu) {
         if (rubixClicks == null) return;
 
-        if (mc.screen == null) return;
-        AbstractContainerScreenAccessor accessor = (AbstractContainerScreenAccessor) mc.screen;
+        if (mc.gui.screen() == null) return;
+        AbstractContainerScreenAccessor accessor = (AbstractContainerScreenAccessor) mc.gui.screen();
         int left = accessor.getLeftPos();
         int top = accessor.getTopPos();
 
@@ -473,7 +473,7 @@ public class Terminals {
 
         for (int i = 0; i < chestSize; i++) {
             ItemStack stack = currentContainer.getSlot(i).getItem();
-            if (stack.is(Items.RED_STAINED_GLASS_PANE)) {
+            if (stack.is(Items.STAINED_GLASS_PANE.red())) {
                 targets.add(i);
             }
         }
@@ -500,7 +500,7 @@ public class Terminals {
 
         net.minecraft.world.item.Item targetItem = counts.entrySet().stream()
                 .max(Map.Entry.comparingByValue())
-                .map(Map.Entry::getKey).orElse(Items.ORANGE_STAINED_GLASS_PANE);
+                .map(Map.Entry::getKey).orElse(Items.STAINED_GLASS_PANE.orange());
 
         int targetIdx = RUBIX_ORDER.indexOf(targetItem);
 
@@ -585,6 +585,6 @@ public class Terminals {
 
         ItemStack stack = slot.getItem();
 
-        return stack.is(Items.LIME_STAINED_GLASS_PANE);
+        return stack.is(Items.STAINED_GLASS_PANE.lime());
     }
 }
