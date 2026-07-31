@@ -1,0 +1,39 @@
+{
+	"schemaVersion": 1,
+	"id": "meowmayo-dungeons",
+	"version": "${version}",
+	"name": "MeowMayo Dungeon",
+	"description": "mowma!",
+	"authors": [
+		"Me!"
+	],
+	"contact": {
+		"homepage": "",
+		"sources": ""
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/meowmayo-dungeons/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"main": [
+          "dev.meowmayo.mmdungeons.MeowMayoDungeons"
+		],
+		"client": [
+			"dev.meowmayo.mmdungeons.MeowMayoDungeonsClient"
+		]
+	},
+	"mixins": [
+		"meowmayo-dungeons.mixins.json",
+		{
+			"config": "meowmayo-dungeons.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~26.1",
+		"java": ">=25",
+		"fabric-api": "*",
+        "meowmayo-core": ">=1.0.1-26.1.2"
+    }
+}
